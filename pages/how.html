@@ -1,0 +1,54 @@
+<section class="band top"><div class="in">
+  <h1>How it works</h1>
+  <p class="lead">The AI explores and judges. Code decides everything that has to be the same each time: where a journey runs, what may be pressed, and what is saved.</p>
+</div></section>
+<section class="band"><div class="in">
+  <h2>What a saved journey looks like</h2>
+  <p class="lead">A few lines that you can read. Replaying them needs no AI.</p>
+  <pre style="margin-top:26px;max-width:760px"><code>flow: cart
+variant: pay
+after: cart/add_a_plant          # starts where that journey ends
+purpose: Pay. In the payment app: approve the $24 order.
+steps:
+- tap: {id: pay_button}
+  expect: system/payment_app     # the other app is open
+- tap: {text: Approve}
+  expect: order_placed           # your app is back</code></pre>
+</div></section>
+<section class="band sea" id="where"><div class="in">
+  <h2>Where does each journey run?</h2>
+  <p class="lead">Most run on simulated devices, several at once. What they do not have runs on the one device that you set up. Try it:</p>
+  <div class="row" style="margin-top:26px" role="group" aria-label="Kind of simulated device"><button type="button" data-kind="apksim">Use apksim</button><button type="button" data-kind="emulator">Use emulators</button></div>
+  <div class="fork"><div class="picks" id="picks" role="group" aria-label="Journey"></div><div class="dest" id="dest" aria-live="polite"></div></div>
+  <table class="stack"><thead><tr><th></th><th>apksim</th><th>Emulator copies</th><th>Your primary device</th></tr></thead><tbody>
+    <tr><td>Stays in your app</td><td data-l="apksim">Yes</td><td data-l="Emulator copies">Yes</td><td data-l="Primary device">Yes</td></tr>
+    <tr><td>Permission dialog, no internet</td><td data-l="apksim">No</td><td data-l="Emulator copies">Yes</td><td data-l="Primary device">Yes</td></tr>
+    <tr><td>Another app</td><td data-l="apksim">No</td><td data-l="Emulator copies">No</td><td data-l="Primary device">Yes</td></tr>
+    <tr><td>Cost to run</td><td data-l="apksim">Starts in seconds, light</td><td data-l="Emulator copies">Slower, about 2 GB of memory each</td><td data-l="Primary device">One journey at a time</td></tr></tbody></table>
+</div></section>
+<section class="band"><div class="in">
+  <h2>Your primary device</h2>
+  <p class="lead">A phone or an emulator: that is your choice. You set it up once: the payment apps, the test accounts and the test money.</p>
+  <p style="margin-top:16px">The agent remembers its name and the other apps that your journeys open. Before a run it checks that this is the same device and that those apps are there. It cannot see if a wallet is signed in or has money left, so that part stays with you.</p>
+</div></section>
+<section class="band sea"><div class="in">
+  <h2>In another app, it is on one errand</h2>
+  <p class="lead">A payment app is not yours, so the agent does not explore it. It does one job and comes back.</p>
+  <div class="errand"><div><svg id="errand" viewBox="0 0 760 470" role="img" aria-label="Your app opens the other app, the agent approves 24 dollars there, and your app shows the order"></svg></div>
+  <ul class="rules"><li><b>It names the job first</b>Approve or cancel. Nothing is pressed before that.</li><li><b>Only in test mode</b>Your test words must be on the screen at every press.</li><li><b>It types nothing there</b>A password or a code is yours, so it asks you.</li><li><b>It must end in your app</b>Otherwise the journey is not saved.</li></ul></div>
+</div></section>
+<section class="band"><div class="in">
+  <h2>Broke, or could not test?</h2>
+  <p class="lead">A tool that cries wolf gets ignored, so the two are kept apart.</p>
+  <table class="stack"><thead><tr><th>What happened</th><th>The answer</th></tr></thead><tbody>
+    <tr><td>Your app shows the wrong screen, or a button does nothing twice</td><td>Broke</td></tr>
+    <tr><td>The phone lost its connection</td><td>Could not test</td></tr>
+    <tr><td>It is stuck inside the payment app, twice</td><td>Could not test, and look there by hand: your app may have sent it something wrong</td></tr>
+    <tr><td>The journey needs your primary device, and another one is connected</td><td>Could not test</td></tr></tbody></table>
+</div></section>
+<section class="band sea"><div class="in">
+  <h2>What leaves your computer</h2>
+  <p class="lead">The screens of your app and the code change go to Claude, on your own Amazon Bedrock account. Passwords and the phone’s PIN do not: the agent uses a nickname, and code types the real value on the phone.</p>
+  <p style="margin-top:28px"><a class="btn" href="start.html">Get started</a></p>
+</div></section>
+<script type="module">import {where,errand} from './draw.js';where();errand();</script>

@@ -1,0 +1,43 @@
+// A made-up plant shop, drawn. Every picture on this site comes from here.
+const R=(x,y,w,h,f,r=6,more='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="var(--${f})" ${more}/>`;
+const T=(x,y,s,size=15,more='')=>`<text x="${x}" y="${y}" font-size="${size}" ${more}>${s}</text>`;
+const plant=(x,y,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M0 0C-26-8-30-34-14-48C0-36 4-18 0 0ZM0 0C22-6 32-26 24-44C8-40-2-20 0 0Z" fill="var(--leaf)"/><path d="M-15 0H15L10 24H-10Z" fill="var(--contour)"/></g>`;
+const button=(y,s,on=true)=>R(16,y,188,44,on?'ink':'bar',8)+T(110,y+28,s,16,`text-anchor="middle" style="fill:var(--${on?'land':'soft'})"`);
+const field=(y,s,bad)=>R(16,y,188,40,'glass',6,`stroke="var(--${bad?'route':'line'})" stroke-width="2"`)+T(28,y+26,s,14);
+const screens={
+ home:g=>T(16,58,'Fern Lane',22,'font-weight="800"')+R(16,76+g,90,104,'bar')+plant(61,144+g)+R(114,76+g,90,104,'bar')+plant(159,144+g,.8)+T(16,200+g,'Monstera',14)+T(114,200+g,'Ficus',14)+R(16,218+g,90,104,'bar')+plant(61,286+g,.7)+R(114,218+g,90,104,'bar')+plant(159,286+g,.95),
+ plant:()=>R(16,44,188,176,'bar')+plant(110,168,2)+T(16,252,'Monstera',22,'font-weight="800"')+T(16,276,'$24',16)+button(350,'Add to cart'),
+ cart:()=>T(16,58,'Your cart',22,'font-weight="800"')+R(16,80,188,62,'bar')+plant(44,122,.7)+T(76,116,'Monstera  $24',14)+button(350,'Pay $24'),
+ address:()=>T(16,58,'Delivery',22,'font-weight="800"')+field(80,'Sam Reed')+field(132,'12',true)+T(16,194,'Postcode is too short',14,'style="fill:var(--route)"')+button(350,'Continue',false),
+ pay:()=>`<g opacity=".35">${screens.cart()}</g>`+R(0,214,220,206,'glass',14)+T(16,246,'Payment app',18,'font-weight="800"')+T(16,270,'Test environment',14,'style="fill:var(--contour)"')+T(16,298,'Fern Lane   $24',15)+button(350,'Approve'),
+ done:()=>`<circle cx="110" cy="150" r="42" fill="none" stroke="var(--good)" stroke-width="7"/><path d="M90 150l14 15 27-31" fill="none" stroke="var(--good)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`+T(110,236,'Order placed',20,'text-anchor="middle" font-weight="800"')+button(350,'Back to shop')};
+export const phone=(x,y,k,name,{gap=0,tap,ring}={})=>`<g transform="translate(${x} ${y}) scale(${k})"><rect x="-7" y="-7" width="234" height="434" rx="26" fill="var(--ink)"/><rect width="220" height="420" rx="19" fill="var(--glass)"/>${screens[name](gap)}${ring?`<rect x="${ring[0]}" y="${ring[1]}" width="${ring[2]}" height="${ring[3]}" rx="8" fill="none" stroke="var(--route)" stroke-width="5"/>`:''}${tap?`<circle cx="${tap[0]}" cy="${tap[1]}" r="17" fill="var(--route)" opacity=".85"/><circle cx="${tap[0]}" cy="${tap[1]}" r="28" fill="none" stroke="var(--route)" stroke-width="4"/>`:''}</g>`;
+export const contours=(w,h)=>{let s='';for(let n=0;n<9;n++)s+=`<path d="M${-60} ${h*.14*n+20}C${w*.25} ${h*.14*n-70} ${w*.4} ${h*.14*n+110} ${w*.62} ${h*.14*n+10}S${w*.9} ${h*.14*n-60} ${w+60} ${h*.14*n+40}"/>`;return `<g fill="none" stroke="var(--deep)" stroke-width="3">${s}</g>`};
+const label=(x,y,s,f='ink')=>{const w=s.length*8.7+24;return R(x-w/2,y-20,w,32,f,6)+T(x,y+2,s,16,`text-anchor="middle" style="fill:var(--${f=='route'?'onroute':'land'})"`)};
+export {label,T,R};
+const $=id=>document.getElementById(id);
+export function hero(){const path='M150 250C240 130 330 160 420 230S560 420 690 330S820 160 930 250M690 330C700 480 560 560 420 545';
+ $('hero').innerHTML=`<g transform="translate(-550 -370) scale(2)">${contours(1100,740)}</g><path class="trail" d="${path}"/>`+phone(75,120,.68,'home')+phone(345,90,.68,'plant')+phone(615,190,.68,'cart')+phone(860,90,.68,'done')+phone(345,420,.68,'address')+
+ `<circle class="dot" r="13" fill="var(--route)" stroke="var(--land)" stroke-width="5"><animateMotion dur="11s" repeatCount="indefinite" path="M150 250C240 130 330 160 420 230S560 420 690 330S820 160 930 250"/></circle>`+label(150,92,'Home')+label(420,62,'Plant')+label(690,162,'Cart')+label(935,62,'Order placed')+label(520,700,'Wrong postcode','route')}
+const card=(x,y,name,steps)=>R(x,y,300,62,'land',8)+T(x+18,y+27,name,17,'font-weight="800"')+T(x+18,y+48,steps,14,'style="fill:var(--soft)" font-weight="400"');
+const story=[
+ ['Scout opens your app','An AI agent looks at the screen and presses what it finds, the way a new tester would.',()=>phone(210,28,1,'home',{tap:[92,166]})],
+ ['It tries the wrong things too','Empty fields, bad values, no internet. How your app says no is worth remembering.',()=>phone(60,40,.92,'address',{ring:[10,126,200,76]})+phone(370,40,.92,'cart',{tap:[186,384]})],
+ ['Each journey is saved','A short recipe and a picture of every step. Together they are a map of your app.',()=>card(30,70,'cart / add a plant','home, plant, cart')+card(30,150,'cart / wrong postcode','cart, delivery, “too short”')+card(30,230,'cart / pay','cart, payment app, order placed')+card(30,310,'home / open a plant','home, plant')+phone(385,40,.92,'done')],
+ ['You approve what is right','You look at the new journeys and keep them or reject them. Only what you approve counts.',()=>phone(50,50,.62,'cart')+phone(240,50,.62,'pay')+phone(430,50,.62,'done')+`<path class="trail" d="M192 180H232M382 180H422"/>`+R(150,372,150,52,'good',8)+T(225,405,'Approve',19,'text-anchor="middle" style="fill:var(--land)"')+R(330,372,150,52,'land',8,'stroke="var(--ink)" stroke-width="2"')+T(405,405,'Reject',19,'text-anchor="middle"')],
+ ['You change the code. Verify walks again','The same journeys, on the new build. Here the gap above the plants grew by accident.',()=>phone(70,62,.88,'home')+phone(370,62,.88,'home',{gap:46,ring:[8,66,204,52]})+label(167,42,'Before')+label(467,42,'Changed','route')]];
+export function player(){let at=0,run=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+ $('steps').innerHTML=story.map(([h,p])=>`<li><button type="button">${h}<span>${p}</span></button></li>`).join('');
+ const b=[...$('steps').querySelectorAll('button')],show=n=>{at=n;b.forEach((x,i)=>i==n?x.setAttribute('aria-current','step'):x.removeAttribute('aria-current'));$('stage').innerHTML=contours(640,480)+story[n][2]();$('stage').setAttribute('aria-label',story[n][0])};
+ const hold=v=>{run=v;$('pause').textContent=run?'Pause':'Play'};
+ b.forEach((x,i)=>x.onclick=()=>{hold(false);show(i)});$('pause').onclick=()=>hold(!run);hold(run);show(0);setInterval(()=>{if(run&&!document.hidden)show((at+1)%story.length)},4800)}
+const journeys=[['Search for a plant','plain'],['Sign in with a wrong code','plain'],['Allow the camera','system'],['Open the shop with no internet','system'],['Pay with a payment app','other'],['Share a plant','other'],['Chat with a second person','two']];
+const why={plain:'It stays inside your app, so any device can walk it.',other:'It opens another app. Your sign-ins and test money are there and nowhere else.',two:'The second person gets a simulated device of their own. You set up nothing, only a second test account.',
+ system:{apksim:'apksim runs one app and nothing around it: no permission dialog, and no switch for the internet.',emulator:'An emulator is a whole Android, so it has the permission dialog and can go offline.'}};
+export function where(){let j=0,kind='apksim';const draw=()=>{const [n,t]=journeys[j],own=t=='other'||(t=='system'&&kind=='apksim');
+ $('picks').innerHTML=journeys.map(([n],i)=>`<button type="button" aria-pressed="${i==j}">${n}</button>`).join('');[...$('picks').children].forEach((b,i)=>b.onclick=()=>{j=i;draw();$('picks').children[i].focus()});
+ document.querySelectorAll('[data-kind]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.kind==kind));
+ $('dest').innerHTML=`${n} runs on<strong>${own?'your primary device':kind=='apksim'?'a simulated device (apksim)':'a copy of your emulator'}</strong><p>${t=='system'?why.system[kind]:why[t]}</p>`};
+ document.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{kind=b.dataset.kind;draw()});draw()}
+export function errand(){$('errand').innerHTML=contours(760,470)+`<path class="trail" d="M196 230H262M452 230H518"/>`+phone(38,60,.72,'cart',{tap:[186,384]})+phone(290,60,.72,'pay',{tap:[186,384]})+phone(545,60,.72,'done')+label(117,40,'Your app')+label(369,40,'The other app','route')+label(624,40,'Your app')+T(369,414,'One job: approve $24',18,'text-anchor="middle" font-weight="800"')+T(369,440,'8 presses or swipes at most',16,'text-anchor="middle" style="fill:var(--soft)"')}
+export function copy(){document.querySelectorAll('.cmd').forEach(c=>{const b=document.createElement('button');b.type='button';b.textContent='Copy';b.onclick=async()=>{try{await navigator.clipboard.writeText(c.querySelector('pre').innerText);b.textContent='Copied'}catch{b.textContent='Select it'}setTimeout(()=>b.textContent='Copy',1600)};c.append(b)})}

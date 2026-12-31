@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Get started with Afterdeploy</title>
+<meta name="description" content="From naming your screens to checking your first change.">
+<meta property="og:title" content="Get started with Afterdeploy"><meta property="og:description" content="From naming your screens to checking your first change."><meta property="og:type" content="website"><meta property="og:url" content="https://shivamdhuria.github.io/afterdeploy-site/start.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2313242e'/%3E%3Cpath d='M6 23C10 9 16 25 25 9' fill='none' stroke='%23ff5fb0' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Overpass+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<nav aria-label="Pages"><div class="in"><a href="./">Afterdeploy</a><a href="how.html">How it works</a><a href="start.html" aria-current=page>Get started</a></div></nav>
+<main id="main">
+<section class="band top"><div class="in">
+  <h1>Get started</h1>
+  <p class="lead">Seven steps, from a new app to your first checked change.</p>
+  <div class="notice"><p><strong>The code is not public yet.</strong> These steps show what to expect. To try it now, <a href="https://github.com/Shivamdhuria/afterdeploy-site/issues/new?title=Access%20to%20Afterdeploy">ask for access</a>.</p></div>
+  <ul class="need"><li><b>An Android app</b>Built with Jetpack Compose, with a debug build on a test server</li><li><b>A phone or an emulator</b>With <code>adb</code>, which comes with Android Studio</li><li><b>Python 3.11 or newer</b>On a Mac or on Linux</li><li><b>An Amazon Bedrock key</b>For Claude. You pay for the calls, and you set the limit</li></ul>
+</div></section>
+<section class="band"><div class="in"><ol class="guide">
+  <li><div><h2>Name your screens and buttons</h2><p>The agent finds its way by names, so this comes first. Your users see no difference. A coding agent can do it: Afterdeploy has the instructions for it.</p></div><div><pre><code>Column(
+  Modifier
+    .semantics { testTagsAsResourceId = true }
+    .testTag("route:cart")
+) {
+  Button(
+    onClick = pay,
+    modifier = Modifier.testTag("pay_button"),
+  ) { Text("Pay") }
+}</code></pre></div></li>
+  <li><div><h2>Set up your primary device</h2><p>Install the debug build. If your app opens a payment app or a wallet, install that too, put it in test mode, sign in, and add test money.</p></div><div><p style="margin:0"><strong>Use a device whose app data you can lose.</strong> The agent wipes your app before it starts, and presses almost everything.</p></div></li>
+  <li><div><h2>Make a folder for your app</h2><p>It asks three questions and writes one settings file. Your key and passwords go in a separate <code>.env</code>, which never goes into git.</p></div><div><div class="cmd"><pre><code>afterdeploy init apps/shop</code></pre></div></div></li>
+  <li><div><h2>Look at the settings</h2><p>Every setting is in <code>config.yaml</code>. You can change it, and so can a coding agent. Scout fills in the primary device.</p></div><div><pre><code>package: com.example.shop
+region: us-east-1        # where your key works
+minutes: 30              # scout stops at whichever
+dollars: 2               #   comes first
+
+simulated: apksim        # or emulator
+max_simulated: 3         # how many at once, 0 to 5
+
+never_press: [delete_account]
+sandbox_apps:            # where it may pay, and
+  com.example.wallet:    #   the words of test mode
+    - test environment
+
+primary_device:
+  name: Pixel 9</code></pre></div></li>
+  <li><div><h2>Ask the doctor</h2><p>It checks the key, the device, the other apps and the names on the open screen. It presses nothing.</p></div><div><div class="cmd"><pre><code>afterdeploy doctor --app apps/shop</code></pre></div></div></li>
+  <li><div><h2>Let scout learn the app</h2><p>Run it on your main version. When it ends, a page opens with each new journey. Approve what is right: from then on, that is what “works” means.</p></div><div><div class="cmd"><pre><code>afterdeploy scout --app apps/shop</code></pre></div></div></li>
+  <li><div><h2>Verify a change</h2><p>Name a branch or a pull request. You get the answer for each journey, with the pictures from before and after.</p></div><div><div class="cmd"><pre><code>afterdeploy verify --app apps/shop local:my-branch --base main</code></pre></div><div class="cmd"><pre><code>afterdeploy verify --app apps/shop PULL-REQUEST-LINK</code></pre></div></div></li>
+</ol></div></section>
+<script type="module">import {copy} from './draw.js';copy();</script>
+</main>
+<footer><div class="band"><div class="in"><span>Afterdeploy is made by <a href="https://github.com/Shivamdhuria">Shivam Dhuria</a></span><a href="https://github.com/Shivamdhuria/afterdeploy-site/issues/new?title=Access%20to%20Afterdeploy">Ask for access</a></div></div></footer>
+</body>
+</html>

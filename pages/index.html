@@ -1,0 +1,33 @@
+<header class="hero">
+  <div class="say">
+    <h1>Know what your change broke</h1>
+    <p>Afterdeploy is an AI agent that learns your Android app by using it. After every change it walks the app again, and shows you what is different.</p>
+    <div class="row"><a class="btn" href="how.html">See how it works</a><a class="btn two" href="start.html">Get started</a></div>
+    <small>It works today on your own computer. The code is not public yet.</small>
+  </div>
+  <svg id="hero" viewBox="0 0 1100 740" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Five screens of a plant shop on a map, joined by the route that the agent walks: home, plant, cart, order placed, and a wrong postcode"></svg>
+</header>
+<section class="band"><div class="in">
+  <h2>First it learns. Then it checks.</h2>
+  <p class="lead">You write no test scripts. You approve what the agent found.</p>
+  <div class="play"><div><ol class="steps" id="steps"></ol><button id="pause" type="button" style="margin-top:16px">Pause</button></div><div class="stage"><svg id="stage" viewBox="0 0 640 480" role="img"></svg></div></div>
+</div></section>
+<section class="band sea"><div class="in">
+  <h2>Every journey gets an honest answer</h2>
+  <p class="lead">When the agent could not test something, it says so. It never counts that as a pass.</p>
+  <div class="verdicts">
+    <div class="v1"><b>Same</b><p>It walked, and nothing you would notice is different.</p></div>
+    <div class="v2"><b>Changed</b><p>It walked, and something looks different. You approve it or reject it.</p></div>
+    <div class="v3"><b>Broke</b><p>It used to work, and your app no longer does it.</p></div>
+    <div class="v4"><b>Could not test</b><p>The phone, the network or another app got in the way. You get the reason.</p></div>
+  </div>
+</div></section>
+<section class="band"><div class="in">
+  <h2>What it is for, and what it is not</h2>
+  <div class="two-col">
+    <div><h3>It can</h3><ul><li>Find the journeys in your app by itself</li><li>Fill in forms, and try wrong and empty values</li><li>Pay in a payment app or a wallet, in test mode</li><li>Play both people in a chat or a game</li><li>Pick only the journeys that a change can touch</li></ul></div>
+    <div><h3>It cannot</h3><ul><li>Say if a feature is a good idea, or if the text is right</li><li>Guess a password, a code or a real card. It asks you</li><li>Refill your test wallet, or sign in to it for you</li><li>Test iOS. It is for Android, built with Jetpack Compose</li><li>Start from GitHub yet. That is planned</li></ul></div>
+  </div>
+  <p style="margin-top:34px"><a class="btn" href="start.html">Get started</a></p>
+</div></section>
+<script type="module">import {hero,player} from './draw.js';hero();player();</script>
