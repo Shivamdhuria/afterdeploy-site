@@ -44,29 +44,29 @@ primary_device:
   <li><div><h2>Let scout learn the app</h2><p>Run it on your main version. When it ends, a page opens in your browser with each new journey, screen by screen.</p></div><div><div class="cmd"><pre><code>afterdeploy scout --app apps/shop</code></pre></div></div></li>
   <li class="full" id="review"><div><h2>Approve what scout found</h2><p>Keep what is right: these journeys are your <strong>baseline</strong>, and from then on that is what “works” means. Reject what is wrong. Try it, it is a copy with a made-up shop.</p></div><div class="review" data-review="scout"></div></li>
   <li><div><h2>Verify a change</h2><p>Name a branch or a pull request. It walks your journeys on the new build. The same page opens, now with what broke, what changed and what it could not test.</p></div><div><div class="cmd"><pre><code>afterdeploy verify --app apps/shop local:my-branch --base main</code></pre></div><div class="cmd"><pre><code>afterdeploy verify --app apps/shop PULL-REQUEST-LINK</code></pre></div></div></li>
-  <li class="full" id="review-verify"><div><h2>Decide what is the new normal</h2><p>In this change, a new “Pot size” screen was added on purpose. Something else moved by accident, and paying broke.</p></div><div class="review" data-review="verify"></div>
-  <ul class="means"><li><b>Recorded again</b>The old steps stopped working and scout found a new way. Approve it if you meant that.</li><li><b>Changed</b>It still walks and looks different. “Unexpected” means that the code change does not explain it.</li><li><b>Broke</b>Scout found no new way either, so there is nothing to approve. Fix the code.</li><li><b>Could not test</b>Not a pass and not a fail. Run it again with the right device.</li></ul>
+  <li class="full" id="review-verify"><div><h2>Decide what is the new normal</h2><p>This change adds a “Pot size” screen and a size guide. Something else moved by accident, and paying broke.</p></div><div class="review" data-review="verify"></div>
+  <ul class="means"><li><b>New journey</b>The change adds something no journey knew. Verify sends scout there to record it. Approve it, and it is checked from now on.</li><li><b>Recorded again</b>The old steps stopped working and scout found a new way. Approve it if you meant that.</li><li><b>Changed</b>It still walks and looks different. “Unexpected” means that the code change does not explain it.</li><li><b>Broke</b>Scout found no new way either, so there is nothing to approve. Fix the code.</li><li><b>Could not test</b>Not a pass and not a fail. Run it again with the right device.</li></ul>
   <p class="tip"><strong>Approve updates the baseline, Reject leaves it alone.</strong> A run is a dry run unless you say otherwise: your answers change a copy. Add <code>--apply</code> to update the real baseline, and then commit it. To open the page again: <code>afterdeploy review --app apps/shop</code></p></li>
 </ol></div></section></div>
 <div id="p-github" role="tabpanel" aria-labelledby="t-github" hidden><section class="band"><div class="in">
   <h2>Every pull request gets checked</h2>
   <p class="lead">This is the plan, and it is not built yet. Until then, run verify on your computer with the link of the pull request.</p>
-  <ol class="road"><li><b>You push</b>Each pull request, and each new push to it, starts a check.</li><li><b>GitHub walks most of it</b>On its own machine, with apksim: every journey that stays in your app.</li><li><b>Your Mac walks the rest</b>Payments, wallets, permission dialogs and no internet, on your primary device.</li><li><b>You answer one comment</b>It is updated when your Mac is done. Approve there, and the baseline is updated.</li></ol>
+  <ol class="road"><li><b>You push</b>Each pull request, and each new push to it, starts a check.</li><li><b>GitHub walks most of it</b>On its own machine, with apksim: every journey that stays in your app.</li><li><b>Your Mac walks the rest</b>Payments, wallets, permission dialogs and no internet, on your primary device. Scout also records there what is new in your change.</li><li><b>You answer one comment</b>It is updated when your Mac is done. Approve there, and the baseline is updated.</li></ol>
 </div></section>
 <section class="band"><div class="in">
   <h2>The rest waits for your Mac</h2>
   <p class="lead">Your Mac does not have to be on. When it wakes up it asks GitHub what is waiting, and always takes the newest push. Try it: push again while it sleeps.</p>
-  <div class="line" id="line"></div>
+  <div class="queue" id="line"></div>
   <div class="trust"><div><h3>Only the newest push</h3><p>Pushed five times while the Mac slept? It walks the last one. The others are skipped.</p></div><div><h3>No time limit</h3><p>A pull request waits as long as it is open. The comment says what is still waiting, and that never counts as a pass.</p></div><div><h3>Nothing can reach your Mac</h3><p>It asks GitHub, and GitHub never connects to it. It takes branches of your own repository only, never of a stranger’s copy.</p></div></div>
 </div></section>
 <section class="band"><div class="in">
   <h2>One comment, and your answer</h2>
-  <p class="lead">Your team needs nothing installed. Who may write to the repository may answer.</p>
+  <p class="lead">It says what is new, what changed and what broke. Your team needs nothing installed. Who may write to the repository may answer.</p>
   <div class="comment" id="comment"></div>
   <h3 class="mid">What your answer does to the baseline</h3>
   <p class="note" style="margin-top:8px">The baseline is the folder with every approved journey: its steps and its pictures. It is what “works” means.</p>
   <div class="three">
-    <div class="yes"><b><code>/approve</code> updates it</b><p>Afterdeploy puts the new steps and pictures in the baseline, as a commit on your pull request’s branch. When you merge, they reach <code>main</code> together with your code.</p></div>
+    <div class="yes"><b><code>/approve</code> updates it</b><p><strong>New</strong> journeys are added, <strong>changed</strong> ones are replaced, and <strong>removed</strong> ones are taken out. It is a commit on your pull request’s branch, so it reaches <code>main</code> together with your code.</p></div>
     <div class="no"><b><code>/reject</code> leaves it alone</b><p>The old steps and pictures stay. The comment keeps your reason. Fix the code and push, and the journey is checked again.</p></div>
     <div><b>No answer, or closed</b><p>Nothing changes. A pull request that is never merged never changes the baseline of <code>main</code>.</p></div>
   </div>
