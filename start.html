@@ -99,7 +99,9 @@ primary_device:
     config.yaml     the settings
     knowledge.md    how to sign in
     baseline/       the approved journeys
-  .github/workflows/  afterdeploy.yml            starts the check</mark></code></pre>
+  .github/
+    workflows/
+      afterdeploy.yml   starts the check</mark></code></pre>
     <dl><div><dt>In your repository</dt><dd>The settings and the baseline. They have a history, and are reviewed like code. Never a key or a password.</dd></div>
     <div><dt>On GitHub’s machine</dt><dd>Each check installs Afterdeploy, builds your app before and after the change, and walks the journeys. The machine is thrown away after it.</dd></div>
     <div><dt>On your Mac</dt><dd>Afterdeploy stays installed, next to your primary device. It keeps a copy of your repository of its own, so the files you are working on are never touched.</dd></div>
