@@ -2,7 +2,7 @@
 
 https://shivamdhuria.github.io/afterdeploy-site/
 
-Plain HTML, CSS and a few small scripts. The words are in `pages/`, the drawings in `draw.js`, `scene.js` and `graph.js`.
+Plain HTML, CSS and a few small scripts. The words are in `pages/`, the drawings in `draw.js`, `scene.js` and `graph.js`, and the page to try in `review.js`.
 
 ```sh
 python3 build.py                 # puts the menu and the footer around each page
