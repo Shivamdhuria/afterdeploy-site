@@ -1,0 +1,24 @@
+<section class="top"><svg class="scene" data-seed="19" viewBox="0 220 1600 610" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg><div class="in">
+  <h1>The two agents</h1>
+  <p class="lead">Scout learns your app. Verify checks a change. In both, the AI looks and judges, and code holds the rules. Press a box to see what happens there.</p>
+</div></section>
+<section class="band"><div class="in">
+  <h2>Scout: learn the app</h2>
+  <p class="lead">Four boxes on the right are a loop: look, check, do, look again. It goes on until nothing is left, or your limit is reached.</p>
+  <div class="graph" id="g-scout"><div class="wide"><svg viewBox="0 0 1200 520" role="group" aria-label="The steps of scout"></svg></div><button class="quiet" type="button">Pause</button><div class="told"></div></div>
+</div></section>
+<section class="band"><div class="in">
+  <h2>Verify: check a change</h2>
+  <p class="lead">It goes round once for each journey. Replaying needs no AI: that comes in to compare the pictures.</p>
+  <div class="graph" id="g-verify"><div class="wide"><svg viewBox="0 0 1200 520" role="group" aria-label="The steps of verify"></svg></div><button class="quiet" type="button">Pause</button><div class="told"></div></div>
+</div></section>
+<section class="band"><div class="in">
+  <h2>What each one remembers</h2>
+  <table class="stack"><thead><tr><th>It keeps</th><th>So that</th></tr></thead><tbody>
+    <tr><td>Each journey, with its pictures</td><td>a change can be compared with it</td></tr>
+    <tr><td>What every button did</td><td>it does not press the same thing again to find out</td></tr>
+    <tr><td>What it learned the hard way, such as “swipe slowly here”</td><td>the next run starts smarter</td></tr>
+    <tr><td>Questions for you</td><td>you can answer once, in a file, when you have time</td></tr></tbody></table>
+  <p style="margin:44px auto 0;text-align:center"><a class="btn" href="start.html">Set it up</a></p>
+</div></section>
+<script type="module">import {agents} from './graph.js';agents();</script>

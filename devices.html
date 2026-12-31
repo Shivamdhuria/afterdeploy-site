@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The devices of Afterdeploy</title>
+<meta name="description" content="Your primary device, apksim and emulator copies: what each one does and what you set up.">
+<meta property="og:title" content="The devices of Afterdeploy"><meta property="og:description" content="Your primary device, apksim and emulator copies: what each one does and what you set up."><meta property="og:type" content="website"><meta property="og:url" content="https://shivamdhuria.github.io/afterdeploy-site/devices.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23ee6b3b'/%3E%3Ccircle cx='11' cy='14' r='3' fill='%231f170e'/%3E%3Ccircle cx='21' cy='14' r='3' fill='%231f170e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..600,100&family=Hanken+Grotesk:wght@400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<nav aria-label="Pages"><div class="in"><a href="./"><svg viewBox="-30 -40 60 70" aria-hidden="true"><path d="M2-25q2-13 13-13q0 12-13 13" fill="#5f9244"/><circle r="26" fill="#ee6b3b"/><g fill="#fff"><circle cx="-9" cy="-5" r="7.5"/><circle cx="9" cy="-5" r="7.5"/></g><circle cx="-8" cy="-5" r="3.2"/><circle cx="10" cy="-5" r="3.2"/><path d="M-9 9Q0 18 9 9" fill="none" stroke="#1f170e" stroke-width="4" stroke-linecap="round"/></svg>Afterdeploy</a><a href="how.html">How it works</a><a href="devices.html" aria-current=page>Devices</a><a href="agents.html">Agents</a><a href="start.html">Set it up</a></div></nav>
+<main id="main">
+<section class="top"><svg class="scene" data-seed="15" viewBox="0 220 1600 610" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg><div class="in">
+  <h1>The devices</h1>
+  <p class="lead">You set up one device well. Copies do the rest of the walking, several at once.</p>
+</div></section>
+<section class="band"><div class="in">
+  <h2>Three kinds, three jobs</h2>
+  <div class="trio">
+    <article><svg id="d-own" viewBox="0 0 300 230" aria-hidden="true"></svg><h3>Primary device</h3><dl>
+      <div><dt>What it is</dt><dd>One phone or emulator that you set up. You choose which.</dd></div>
+      <div><dt>What it does</dt><dd>Scout learns your app here. Verify uses it for payments, wallets and sharing.</dd></div>
+      <div><dt>What you do</dt><dd>Install your app and the other apps, sign in with test accounts, add test money.</dd></div></dl></article>
+    <article><svg id="d-sim" viewBox="0 0 300 230" aria-hidden="true"></svg><h3>apksim</h3><dl>
+      <div><dt>What it is</dt><dd>Google’s tool that runs one app on your computer, with no phone. It is experimental.</dd></div>
+      <div><dt>What it does</dt><dd>Walks the journeys that stay in your app. It starts in seconds.</dd></div>
+      <div><dt>What you do</dt><dd>Install Google’s <a href="https://developer.android.com/tools/agents/android-cli"><code>android</code> command</a>, on a Mac with an M chip or on Linux.</dd></div></dl></article>
+    <article><svg id="d-emu" viewBox="0 0 300 230" aria-hidden="true"></svg><h3>Emulator copies</h3><dl>
+      <div><dt>What it is</dt><dd>Copies of one Android emulator that you have. Each is thrown away after the run.</dd></div>
+      <div><dt>What it does</dt><dd>The same as apksim, and also permission dialogs and no internet.</dd></div>
+      <div><dt>What you do</dt><dd>Make one emulator in Android Studio, and close it. Each copy needs about 2 GB of memory.</dd></div></dl></article>
+  </div>
+  <p class="note">You use apksim or emulator copies, not both. With neither, your primary device walks everything, one journey after the other.</p>
+</div></section>
+<section class="band" id="where"><div class="in">
+  <h2>Where does each journey run?</h2>
+  <p class="lead">Most run on simulated devices, several at once. What they do not have runs on the one device that you set up. Try it:</p>
+  <div class="row" style="margin-top:30px" role="group" aria-label="Kind of simulated device"><button type="button" class="chip" data-kind="apksim">Use apksim</button><button type="button" class="chip" data-kind="emulator">Use emulators</button></div>
+  <div class="fork"><div class="picks" id="picks" role="group" aria-label="Journey"></div><div class="dest" id="dest" aria-live="polite"></div></div>
+  <table class="stack"><thead><tr><th></th><th>apksim</th><th>Emulator copies</th><th>Your primary device</th></tr></thead><tbody>
+    <tr><td>Stays in your app</td><td data-l="apksim">Yes</td><td data-l="Emulator copies">Yes</td><td data-l="Primary device">Yes</td></tr>
+    <tr><td>Permission dialog, no internet</td><td data-l="apksim">No</td><td data-l="Emulator copies">Yes</td><td data-l="Primary device">Yes</td></tr>
+    <tr><td>Another app</td><td data-l="apksim">No</td><td data-l="Emulator copies">No</td><td data-l="Primary device">Yes</td></tr>
+    <tr><td>Cost to run</td><td data-l="apksim">Starts in seconds, light</td><td data-l="Emulator copies">Slower, about 2 GB of memory each</td><td data-l="Primary device">One journey at a time</td></tr></tbody></table>
+</div></section>
+<section class="band"><div class="in">
+  <h2>Why always the same device?</h2>
+  <p class="lead">A payment is only true where your test account is. So the agent remembers your primary device by its name, and uses it every time.</p>
+  <p style="margin-top:16px">It also remembers the other apps that your journeys open. The <code>doctor</code> command checks that this is the same device and that those apps are there. It cannot see if a wallet is signed in or has money left, so that part stays with you.</p>
+</div></section>
+<script type="module">import {where,devices} from './draw.js';where();devices();</script>
+</main>
+<footer><div class="band"><div class="in"><span>Afterdeploy is made by <a href="https://github.com/Shivamdhuria">Shivam Dhuria</a></span><a href="https://github.com/Shivamdhuria/afterdeploy-site/issues/new?title=Access%20to%20Afterdeploy">Ask for access</a></div></div></footer>
+<script type="module">import {meadows} from "./scene.js";meadows();</script>
+</body>
+</html>

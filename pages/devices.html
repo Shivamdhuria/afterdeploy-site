@@ -1,0 +1,39 @@
+<section class="top"><svg class="scene" data-seed="15" viewBox="0 220 1600 610" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg><div class="in">
+  <h1>The devices</h1>
+  <p class="lead">You set up one device well. Copies do the rest of the walking, several at once.</p>
+</div></section>
+<section class="band"><div class="in">
+  <h2>Three kinds, three jobs</h2>
+  <div class="trio">
+    <article><svg id="d-own" viewBox="0 0 300 230" aria-hidden="true"></svg><h3>Primary device</h3><dl>
+      <div><dt>What it is</dt><dd>One phone or emulator that you set up. You choose which.</dd></div>
+      <div><dt>What it does</dt><dd>Scout learns your app here. Verify uses it for payments, wallets and sharing.</dd></div>
+      <div><dt>What you do</dt><dd>Install your app and the other apps, sign in with test accounts, add test money.</dd></div></dl></article>
+    <article><svg id="d-sim" viewBox="0 0 300 230" aria-hidden="true"></svg><h3>apksim</h3><dl>
+      <div><dt>What it is</dt><dd>Google’s tool that runs one app on your computer, with no phone. It is experimental.</dd></div>
+      <div><dt>What it does</dt><dd>Walks the journeys that stay in your app. It starts in seconds.</dd></div>
+      <div><dt>What you do</dt><dd>Install Google’s <a href="https://developer.android.com/tools/agents/android-cli"><code>android</code> command</a>, on a Mac with an M chip or on Linux.</dd></div></dl></article>
+    <article><svg id="d-emu" viewBox="0 0 300 230" aria-hidden="true"></svg><h3>Emulator copies</h3><dl>
+      <div><dt>What it is</dt><dd>Copies of one Android emulator that you have. Each is thrown away after the run.</dd></div>
+      <div><dt>What it does</dt><dd>The same as apksim, and also permission dialogs and no internet.</dd></div>
+      <div><dt>What you do</dt><dd>Make one emulator in Android Studio, and close it. Each copy needs about 2 GB of memory.</dd></div></dl></article>
+  </div>
+  <p class="note">You use apksim or emulator copies, not both. With neither, your primary device walks everything, one journey after the other.</p>
+</div></section>
+<section class="band" id="where"><div class="in">
+  <h2>Where does each journey run?</h2>
+  <p class="lead">Most run on simulated devices, several at once. What they do not have runs on the one device that you set up. Try it:</p>
+  <div class="row" style="margin-top:30px" role="group" aria-label="Kind of simulated device"><button type="button" class="chip" data-kind="apksim">Use apksim</button><button type="button" class="chip" data-kind="emulator">Use emulators</button></div>
+  <div class="fork"><div class="picks" id="picks" role="group" aria-label="Journey"></div><div class="dest" id="dest" aria-live="polite"></div></div>
+  <table class="stack"><thead><tr><th></th><th>apksim</th><th>Emulator copies</th><th>Your primary device</th></tr></thead><tbody>
+    <tr><td>Stays in your app</td><td data-l="apksim">Yes</td><td data-l="Emulator copies">Yes</td><td data-l="Primary device">Yes</td></tr>
+    <tr><td>Permission dialog, no internet</td><td data-l="apksim">No</td><td data-l="Emulator copies">Yes</td><td data-l="Primary device">Yes</td></tr>
+    <tr><td>Another app</td><td data-l="apksim">No</td><td data-l="Emulator copies">No</td><td data-l="Primary device">Yes</td></tr>
+    <tr><td>Cost to run</td><td data-l="apksim">Starts in seconds, light</td><td data-l="Emulator copies">Slower, about 2 GB of memory each</td><td data-l="Primary device">One journey at a time</td></tr></tbody></table>
+</div></section>
+<section class="band"><div class="in">
+  <h2>Why always the same device?</h2>
+  <p class="lead">A payment is only true where your test account is. So the agent remembers your primary device by its name, and uses it every time.</p>
+  <p style="margin-top:16px">It also remembers the other apps that your journeys open. The <code>doctor</code> command checks that this is the same device and that those apps are there. It cannot see if a wallet is signed in or has money left, so that part stays with you.</p>
+</div></section>
+<script type="module">import {where,devices} from './draw.js';where();devices();</script>

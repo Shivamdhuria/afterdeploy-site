@@ -6,49 +6,54 @@
 <title>Afterdeploy: know what your change broke</title>
 <meta name="description" content="An AI agent that learns your Android app by using it, then walks it again after every change and shows you what is different.">
 <meta property="og:title" content="Afterdeploy: know what your change broke"><meta property="og:description" content="An AI agent that learns your Android app by using it, then walks it again after every change and shows you what is different."><meta property="og:type" content="website"><meta property="og:url" content="https://shivamdhuria.github.io/afterdeploy-site/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2313242e'/%3E%3Cpath d='M6 23C10 9 16 25 25 9' fill='none' stroke='%23ff5fb0' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23ee6b3b'/%3E%3Ccircle cx='11' cy='14' r='3' fill='%231f170e'/%3E%3Ccircle cx='21' cy='14' r='3' fill='%231f170e'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Overpass+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..600,100&family=Hanken+Grotesk:wght@400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
-<nav aria-label="Pages"><div class="in"><a href="./" aria-current=page>Afterdeploy</a><a href="how.html">How it works</a><a href="start.html">Get started</a></div></nav>
+<nav aria-label="Pages"><div class="in"><a href="./" aria-current=page><svg viewBox="-30 -40 60 70" aria-hidden="true"><path d="M2-25q2-13 13-13q0 12-13 13" fill="#5f9244"/><circle r="26" fill="#ee6b3b"/><g fill="#fff"><circle cx="-9" cy="-5" r="7.5"/><circle cx="9" cy="-5" r="7.5"/></g><circle cx="-8" cy="-5" r="3.2"/><circle cx="10" cy="-5" r="3.2"/><path d="M-9 9Q0 18 9 9" fill="none" stroke="#1f170e" stroke-width="4" stroke-linecap="round"/></svg>Afterdeploy</a><a href="how.html">How it works</a><a href="devices.html">Devices</a><a href="agents.html">Agents</a><a href="start.html">Set it up</a></div></nav>
 <main id="main">
-<header class="hero">
-  <div class="say">
+<header class="hero"><svg class="scene" data-seed="7" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg><div class="in">
     <h1>Know what your change broke</h1>
-    <p>Afterdeploy is an AI agent that learns your Android app by using it. After every change it walks the app again, and shows you what is different.</p>
-    <div class="row"><a class="btn" href="how.html">See how it works</a><a class="btn two" href="start.html">Get started</a></div>
+    <p>Afterdeploy is an AI agent that learns your Android app by using it. After every change it walks the app again and shows you what is different.</p>
+    <div class="row"><a class="btn" href="start.html">Set it up</a><a class="btn two" href="how.html">See how it works</a></div>
     <small>It works today on your own computer. The code is not public yet.</small>
-  </div>
-  <svg id="hero" viewBox="0 0 1100 740" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Five screens of a plant shop on a map, joined by the route that the agent walks: home, plant, cart, order placed, and a wrong postcode"></svg>
-</header>
+  <div class="show"><svg id="hero" viewBox="0 0 500 680" role="img" aria-label="The agent, a small round character, walks a plant shop app. The first time all is the same. After a change it finds that one screen changed and that the pay button broke."></svg><button id="hold" class="quiet" type="button">Pause</button></div>
+</div></header>
 <section class="band"><div class="in">
-  <h2>First it learns. Then it checks.</h2>
-  <p class="lead">You write no test scripts. You approve what the agent found.</p>
-  <div class="play"><div><ol class="steps" id="steps"></ol><button id="pause" type="button" style="margin-top:16px">Pause</button></div><div class="stage"><svg id="stage" viewBox="0 0 640 480" role="img"></svg></div></div>
+  <h2>You write no test scripts</h2>
+  <p class="lead">The agent finds the journeys. You say which ones are right.</p>
+  <div class="story">
+    <article><svg class="way" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M76 0C76 60 24 40 24 100"/><path d="M76 0C76 60 24 40 24 100"/></svg><div><h3>It learns your app</h3><p>It looks, presses and types, the way a new tester would.</p></div><svg class="pic" id="c-learn" viewBox="0 0 400 465" aria-hidden="true"></svg></article>
+    <article><svg class="way" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M76 0C76 60 24 40 24 100"/><path d="M76 0C76 60 24 40 24 100"/></svg><div><h3>It tries wrong things</h3><p>Empty fields, bad values, no internet.</p></div><svg class="pic" id="c-wrong" viewBox="0 0 400 465" aria-hidden="true"></svg></article>
+    <article><svg class="way" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M76 0C76 60 24 40 24 100"/><path d="M76 0C76 60 24 40 24 100"/></svg><div><h3>It saves each journey</h3><p>A short recipe, and a picture of every step.</p></div><svg class="pic" id="c-save" viewBox="0 0 400 300" aria-hidden="true"></svg></article>
+    <article><svg class="way" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M76 0C76 60 24 40 24 100"/><path d="M76 0C76 60 24 40 24 100"/></svg><div><h3>You approve</h3><p>Only what you keep counts as “works”.</p></div><svg class="pic" id="c-yes" viewBox="0 0 700 300" aria-hidden="true"></svg></article>
+    <article><div><h3>It checks every change</h3><p>Same journeys, new build. Here a gap grew by accident.</p></div><svg class="pic" id="c-again" viewBox="0 0 700 300" aria-hidden="true"></svg></article>
+  </div>
 </div></section>
-<section class="band sea"><div class="in">
-  <h2>Every journey gets an honest answer</h2>
-  <p class="lead">When the agent could not test something, it says so. It never counts that as a pass.</p>
+<section class="band"><div class="in">
+  <h2>You always get an honest answer</h2>
+  <p class="lead">When it could not test something, it says so. It never counts that as a pass.</p>
   <div class="verdicts">
-    <div class="v1"><b>Same</b><p>It walked, and nothing you would notice is different.</p></div>
-    <div class="v2"><b>Changed</b><p>It walked, and something looks different. You approve it or reject it.</p></div>
-    <div class="v3"><b>Broke</b><p>It used to work, and your app no longer does it.</p></div>
-    <div class="v4"><b>Could not test</b><p>The phone, the network or another app got in the way. You get the reason.</p></div>
+    <div><svg data-face="happy" viewBox="0 0 70 74" aria-hidden="true"></svg><h3>Same</h3><p>It walked, and nothing you would notice is different.</p></div>
+    <div><svg data-face="wow" viewBox="0 0 70 74" aria-hidden="true"></svg><h3>Changed</h3><p>Something looks different. You approve it or reject it.</p></div>
+    <div><svg data-face="sad" viewBox="0 0 70 74" aria-hidden="true"></svg><h3>Broke</h3><p>It used to work, and your app no longer does it.</p></div>
+    <div><svg data-face="shrug" viewBox="0 0 70 74" aria-hidden="true"></svg><h3>Could not test</h3><p>The phone, the network or another app got in the way. You get the reason.</p></div>
   </div>
 </div></section>
 <section class="band"><div class="in">
-  <h2>What it is for, and what it is not</h2>
+  <h2>What it can and cannot do</h2>
   <div class="two-col">
-    <div><h3>It can</h3><ul><li>Find the journeys in your app by itself</li><li>Fill in forms, and try wrong and empty values</li><li>Pay in a payment app or a wallet, in test mode</li><li>Play both people in a chat or a game</li><li>Pick only the journeys that a change can touch</li></ul></div>
-    <div><h3>It cannot</h3><ul><li>Say if a feature is a good idea, or if the text is right</li><li>Guess a password, a code or a real card. It asks you</li><li>Refill your test wallet, or sign in to it for you</li><li>Test iOS. It is for Android, built with Jetpack Compose</li><li>Start from GitHub yet. That is planned</li></ul></div>
+    <div class="can"><h3>It can</h3><ul><li>Find the journeys in your app by itself</li><li>Fill in forms, and try wrong and empty values</li><li>Pay in a payment app or a wallet, in test mode</li><li>Play both people in a chat or a game</li><li>Walk only what a change can touch</li></ul></div>
+    <div class="cannot"><h3>It cannot</h3><ul><li>Say if a feature is a good idea</li><li>Guess a password, a code or a real card. It asks you</li><li>Sign in to your wallet, or refill it</li><li>Test iOS. It is for Android, built with Jetpack Compose</li><li>Start from GitHub yet. That is planned</li></ul></div>
   </div>
-  <p style="margin-top:34px"><a class="btn" href="start.html">Get started</a></p>
 </div></section>
-<script type="module">import {hero,player} from './draw.js';hero();player();</script>
+<section class="band end"><div class="in"><svg data-face="happy" viewBox="0 0 70 74" aria-hidden="true"></svg><h2>Let it meet your app</h2><a class="btn" href="start.html">Set it up</a></div></section>
+<script type="module">import {home} from './draw.js';home();</script>
 </main>
 <footer><div class="band"><div class="in"><span>Afterdeploy is made by <a href="https://github.com/Shivamdhuria">Shivam Dhuria</a></span><a href="https://github.com/Shivamdhuria/afterdeploy-site/issues/new?title=Access%20to%20Afterdeploy">Ask for access</a></div></div></footer>
+<script type="module">import {meadows} from "./scene.js";meadows();</script>
 </body>
 </html>
