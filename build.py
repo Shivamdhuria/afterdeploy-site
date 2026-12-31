@@ -12,7 +12,7 @@ PAGES = {"index": ("Home", "Afterdeploy: know what your change broke", "An AI ag
          "agents": ("Agents", "The two agents of Afterdeploy", "Scout and verify, step by step: where the AI decides, where code decides, and where you do."),
          "start": ("Set it up", "Set up Afterdeploy", "On your own computer today, and from GitHub later. With a guide for your coding agent.")}
 # Each file carries the version of all of them, so that no browser mixes an old file with a new page.
-FILES = ["style.css", "draw.js", "graph.js", "scene.js", "review.js"]
+FILES = ["style.css", "draw.js", "graph.js", "scene.js", "review.js", "notebook.js"]
 V = sha256(b"".join(Path(f).read_bytes() for f in FILES)).hexdigest()[:10]
 MAP = '{"imports":{' + ",".join(f'"./{f}":"./{f}?v={V}"' for f in FILES if f.endswith(".js")) + "}}"
 for page, (_, title, about) in PAGES.items():

@@ -23,7 +23,7 @@
 <pre class="shown"><code>Package of the debug build: com.example.shop
 GitHub repository, owner/name: you/shop
 Gradle task that installs it: installDebug</code></pre>
-<dl class="files"><div><dt>config.yaml</dt><dd>the settings: which app, which device, the limits</dd></div><div><dt>.env</dt><dd>your key and passwords. It never goes into git</dd></div><div><dt>knowledge.md</dt><dd>what the agent cannot see, such as how to sign in</dd></div><div><dt>baseline/</dt><dd>the journeys. Scout fills this in later</dd></div></dl></div></li>
+<dl class="files"><div><dt>config.yaml</dt><dd>the settings: which app, which device, the limits</dd></div><div><dt>.env</dt><dd>your key and passwords. It never goes into git</dd></div><div><dt>knowledge.md</dt><dd>what the agent cannot see, such as how to sign in</dd></div><div><dt>baseline/</dt><dd>the journeys, and what the agent learned. Scout fills this in later. <a href="agents.html#notes">See each file</a></dd></div></dl></div></li>
   <li><div><h2>Look at the settings</h2><p>Every setting is in <code>config.yaml</code>. You can change it, and so can a coding agent. Scout fills in the primary device.</p></div><div><pre><code>package: com.example.shop
 region: us-east-1        # where your key works
 minutes: 30              # scout stops at whichever

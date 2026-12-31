@@ -9,8 +9,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-36%20-39%2072%2072%22%3E%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M-6%2011V-11a8%208%200%200%201%2016%200V15a13%2013%200%200%201-26%200V-15a17%2017%200%200%201%2034%200V9%22%20stroke%3D%22%238f3510%22%20stroke-width%3D%228%22/%3E%3Cpath%20d%3D%22M-6%2011V-11a8%208%200%200%201%2016%200V15a13%2013%200%200%201-26%200V-15a17%2017%200%200%201%2034%200V9%22%20stroke%3D%22%23ee6b3b%22%20stroke-width%3D%225.4%22/%3E%3C/g%3E%3Cg%20fill%3D%22%23fff%22%20stroke%3D%22%233a2a1c%22%20stroke-width%3D%221.8%22%3E%3Cellipse%20cx%3D%22-10%22%20cy%3D%22-13%22%20rx%3D%229.5%22%20ry%3D%2210.5%22/%3E%3Cellipse%20cx%3D%2211%22%20cy%3D%22-13%22%20rx%3D%229.5%22%20ry%3D%2210.5%22/%3E%3C/g%3E%3Ccircle%20cx%3D%22-9%22%20cy%3D%22-13%22%20r%3D%224.6%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%22-13%22%20r%3D%224.6%22/%3E%3Cpath%20d%3D%22M-19-27q7-8%2014-3M5-30q8-5%2014%203%22%20fill%3D%22none%22%20stroke%3D%22%231f170e%22%20stroke-width%3D%224.4%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..600,100&family=Hanken+Grotesk:wght@400..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=e219d90c92">
-<script type="importmap">{"imports":{"./draw.js":"./draw.js?v=e219d90c92","./graph.js":"./graph.js?v=e219d90c92","./scene.js":"./scene.js?v=e219d90c92","./review.js":"./review.js?v=e219d90c92"}}</script>
+<link rel="stylesheet" href="style.css?v=a210c93bde">
+<script type="importmap">{"imports":{"./draw.js":"./draw.js?v=a210c93bde","./graph.js":"./graph.js?v=a210c93bde","./scene.js":"./scene.js?v=a210c93bde","./review.js":"./review.js?v=a210c93bde","./notebook.js":"./notebook.js?v=a210c93bde"}}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -30,16 +30,14 @@
   <p class="lead">It goes round once for each journey. Replaying needs no AI: that comes in to compare the pictures.</p>
   <div class="graph" id="g-verify"><div class="wide"><svg viewBox="0 0 1200 520" role="group" aria-label="The steps of verify"></svg></div><button class="quiet" type="button">Pause</button><div class="told"></div></div>
 </div></section>
-<section class="band"><div class="in">
-  <h2>What each one remembers</h2>
-  <table class="stack"><thead><tr><th>It keeps</th><th>So that</th></tr></thead><tbody>
-    <tr><td>Each journey, with its pictures</td><td>a change can be compared with it</td></tr>
-    <tr><td>What every button did</td><td>it does not press the same thing again to find out</td></tr>
-    <tr><td>What it learned the hard way, such as “swipe slowly here”</td><td>the next run starts smarter</td></tr>
-    <tr><td>Questions for you</td><td>you can answer once, in a file, when you have time</td></tr></tbody></table>
+<section class="band" id="notes"><div class="in">
+  <h2>What they write down</h2>
+  <p class="lead">Each run leaves notes, so the next one starts smarter. They are plain files in your app’s folder: you can read them, change them and keep them in git.</p>
+  <div class="notebook" id="notebook"><div class="tabs" role="tablist" aria-label="Files" aria-orientation="vertical"></div><div class="leaf" id="leaf" role="tabpanel"></div></div>
+  <div class="trust"><div><h3>Facts are written by code</h3><p>What a button did, what opened what, what is left. The AI cannot change these to suit itself.</p></div><div><h3>Guesses are kept apart</h3><p>The AI’s own tips are in one file, each with a score. They steer where scout looks, and never decide if something broke.</p></div><div><h3>Scout uses it all, verify very little</h3><p>Verify walks the approved journeys and compares. It reads the other notes only when it sends scout to look at something new.</p></div></div>
   <p style="margin:44px auto 0;text-align:center"><a class="btn" href="start.html">Set it up</a></p>
 </div></section>
-<script type="module">import {agents} from './graph.js';agents();</script>
+<script type="module">import {agents} from './graph.js';agents();import {notebook} from './notebook.js';notebook();</script>
 </main>
 <footer><div class="band"><div class="in"><span>Afterdeploy is made by <a href="https://github.com/Shivamdhuria">Shivam Dhuria</a></span><a href="https://github.com/Shivamdhuria/afterdeploy-site/issues/new?title=Access%20to%20Afterdeploy">Ask for access</a></div></div></footer>
 <script type="module">import {meadows} from "./scene.js";meadows();</script>

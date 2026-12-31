@@ -12,13 +12,11 @@
   <p class="lead">It goes round once for each journey. Replaying needs no AI: that comes in to compare the pictures.</p>
   <div class="graph" id="g-verify"><div class="wide"><svg viewBox="0 0 1200 520" role="group" aria-label="The steps of verify"></svg></div><button class="quiet" type="button">Pause</button><div class="told"></div></div>
 </div></section>
-<section class="band"><div class="in">
-  <h2>What each one remembers</h2>
-  <table class="stack"><thead><tr><th>It keeps</th><th>So that</th></tr></thead><tbody>
-    <tr><td>Each journey, with its pictures</td><td>a change can be compared with it</td></tr>
-    <tr><td>What every button did</td><td>it does not press the same thing again to find out</td></tr>
-    <tr><td>What it learned the hard way, such as “swipe slowly here”</td><td>the next run starts smarter</td></tr>
-    <tr><td>Questions for you</td><td>you can answer once, in a file, when you have time</td></tr></tbody></table>
+<section class="band" id="notes"><div class="in">
+  <h2>What they write down</h2>
+  <p class="lead">Each run leaves notes, so the next one starts smarter. They are plain files in your app’s folder: you can read them, change them and keep them in git.</p>
+  <div class="notebook" id="notebook"><div class="tabs" role="tablist" aria-label="Files" aria-orientation="vertical"></div><div class="leaf" id="leaf" role="tabpanel"></div></div>
+  <div class="trust"><div><h3>Facts are written by code</h3><p>What a button did, what opened what, what is left. The AI cannot change these to suit itself.</p></div><div><h3>Guesses are kept apart</h3><p>The AI’s own tips are in one file, each with a score. They steer where scout looks, and never decide if something broke.</p></div><div><h3>Scout uses it all, verify very little</h3><p>Verify walks the approved journeys and compares. It reads the other notes only when it sends scout to look at something new.</p></div></div>
   <p style="margin:44px auto 0;text-align:center"><a class="btn" href="start.html">Set it up</a></p>
 </div></section>
-<script type="module">import {agents} from './graph.js';agents();</script>
+<script type="module">import {agents} from './graph.js';agents();import {notebook} from './notebook.js';notebook();</script>
