@@ -47,7 +47,7 @@ cases:
   - {screen: home, control: open_wallet, now: wallet}
   trust: 2`},
  {g:'What it learned',f:'memory.yaml',t:'Its gut feeling',s:'Tips the AI writes for itself about buttons nobody has pressed yet. Each tip makes a prediction, and code counts how often it was right. A tip that keeps being wrong is thrown away.',
-  w:'The AI writes, code keeps score. 20 tips at most',u:'Scout, to choose what to press first',y:'Edit any tip, or run scout with --no-memory',
+  w:'The AI writes, code keeps score. When it is full, the weakest tip makes room',u:'Scout, to choose what to press first',y:'Edit any tip. Set how many it keeps with max_tips in config.yaml: 100 unless you say otherwise',
   x:`tips:
 - tip: The category chips only filter the list,
     so one of them is enough.
