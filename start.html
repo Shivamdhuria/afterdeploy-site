@@ -9,8 +9,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-36%20-39%2072%2072%22%3E%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M-6%2011V-11a8%208%200%200%201%2016%200V15a13%2013%200%200%201-26%200V-15a17%2017%200%200%201%2034%200V9%22%20stroke%3D%22%238f3510%22%20stroke-width%3D%228%22/%3E%3Cpath%20d%3D%22M-6%2011V-11a8%208%200%200%201%2016%200V15a13%2013%200%200%201-26%200V-15a17%2017%200%200%201%2034%200V9%22%20stroke%3D%22%23ee6b3b%22%20stroke-width%3D%225.4%22/%3E%3C/g%3E%3Cg%20fill%3D%22%23fff%22%20stroke%3D%22%233a2a1c%22%20stroke-width%3D%221.8%22%3E%3Cellipse%20cx%3D%22-10%22%20cy%3D%22-13%22%20rx%3D%229.5%22%20ry%3D%2210.5%22/%3E%3Cellipse%20cx%3D%2211%22%20cy%3D%22-13%22%20rx%3D%229.5%22%20ry%3D%2210.5%22/%3E%3C/g%3E%3Ccircle%20cx%3D%22-9%22%20cy%3D%22-13%22%20r%3D%224.6%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%22-13%22%20r%3D%224.6%22/%3E%3Cpath%20d%3D%22M-19-27q7-8%2014-3M5-30q8-5%2014%203%22%20fill%3D%22none%22%20stroke%3D%22%231f170e%22%20stroke-width%3D%224.4%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..600,100&family=Hanken+Grotesk:wght@400..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=6fb3a43a1d">
-<script type="importmap">{"imports":{"./draw.js":"./draw.js?v=6fb3a43a1d","./graph.js":"./graph.js?v=6fb3a43a1d","./scene.js":"./scene.js?v=6fb3a43a1d","./review.js":"./review.js?v=6fb3a43a1d"}}</script>
+<link rel="stylesheet" href="style.css?v=e219d90c92">
+<script type="importmap">{"imports":{"./draw.js":"./draw.js?v=e219d90c92","./graph.js":"./graph.js?v=e219d90c92","./scene.js":"./scene.js?v=e219d90c92","./review.js":"./review.js?v=e219d90c92"}}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -37,7 +37,11 @@
   ) { Text("Pay") }
 }</code></pre></div></li>
   <li><div><h2>Set up your primary device</h2><p>Install the debug build. If your app opens a payment app or a wallet, install that too, put it in test mode, sign in, and add test money.</p></div><div><p style="margin:0"><strong>Use a device whose app data you can lose.</strong> The agent wipes your app before it starts, and presses almost everything.</p></div></li>
-  <li><div><h2>Make a folder for your app</h2><p>It asks three questions and writes one settings file. Your key and passwords go in a separate <code>.env</code>, which never goes into git.</p></div><div><div class="cmd"><pre><code>afterdeploy init apps/shop</code></pre></div></div></li>
+  <li><div><h2>Make a folder for your app</h2><p>One folder holds everything Afterdeploy knows about your app. This command makes it. <code>shop</code> is only an example: use the name of your own app.</p><p>It asks three questions, and suggests an answer where it can. It does not change your app.</p></div><div><div class="cmd"><pre><code>afterdeploy init apps/shop</code></pre></div>
+<pre class="shown"><code>Package of the debug build: com.example.shop
+GitHub repository, owner/name: you/shop
+Gradle task that installs it: installDebug</code></pre>
+<dl class="files"><div><dt>config.yaml</dt><dd>the settings: which app, which device, the limits</dd></div><div><dt>.env</dt><dd>your key and passwords. It never goes into git</dd></div><div><dt>knowledge.md</dt><dd>what the agent cannot see, such as how to sign in</dd></div><div><dt>baseline/</dt><dd>the journeys. Scout fills this in later</dd></div></dl></div></li>
   <li><div><h2>Look at the settings</h2><p>Every setting is in <code>config.yaml</code>. You can change it, and so can a coding agent. Scout fills in the primary device.</p></div><div><pre><code>package: com.example.shop
 region: us-east-1        # where your key works
 minutes: 30              # scout stops at whichever

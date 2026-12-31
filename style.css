@@ -70,6 +70,8 @@ pre{margin:0;background:#2a2117;color:#fbf3e2;padding:22px 24px;border-radius:20
 .jobs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:40px 0 clamp(50px,6vw,80px)}.jobs>div{padding:clamp(24px,3vw,36px)}.jobs p{margin-top:10px;color:var(--soft)}.jobs p+p{font-weight:650;color:var(--ink)}
 .state{display:inline-block;border-radius:99px;padding:2px 14px;font-size:15px;font-weight:650;margin-top:14px;background:var(--mint)}.state.later{background:var(--sun)}[hidden]{display:none!important}
 footer{background:#2a2117;color:#fbf3e2}footer .band{padding-block:38px}footer .in{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-between}
+.shown{margin-top:12px;background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.files{margin:18px 0 0;display:grid;gap:8px}.files div{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px}.files dt{font:600 15px/1.7 ui-monospace,Menlo,Consolas,monospace}.files dd{margin:0;color:var(--soft)}
 /* the review page, to try */
 .guide>li.full{grid-template-columns:minmax(0,1fr)}.guide>li.full>div:first-child{max-width:640px}
 .review{background:#fffdf8;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shade);overflow:hidden;font-size:16px;line-height:1.45}
