@@ -51,7 +51,7 @@ primary_device:
 <div id="p-github" role="tabpanel" aria-labelledby="t-github" hidden><section class="band"><div class="in">
   <h2>Every pull request gets checked</h2>
   <p class="lead">This is the plan, and it is not built yet. Until then, run verify on your computer with the link of the pull request.</p>
-  <ol class="road"><li><b>You push</b>Each pull request, and each new push to it, starts a check.</li><li><b>GitHub walks most of it</b>On its own machine, with apksim: every journey that stays in your app.</li><li><b>Your Mac walks the rest</b>Payments, wallets, permission dialogs and no internet, on your primary device. Scout also records there what is new in your change.</li><li><b>You answer one comment</b>It is updated when your Mac is done. Approve there, and the baseline is updated.</li></ol>
+  <ol class="road"><li><b>You push</b>Each pull request, and each new push to it, starts a check. Or write <code>/verify</code> in a comment.</li><li><b>GitHub walks most of it</b>On its own machine, with apksim: every journey that stays in your app.</li><li><b>Your Mac walks the rest</b>Payments, wallets, permission dialogs and no internet, on your primary device. Scout also records there what is new in your change.</li><li><b>You answer one comment</b>It is updated when your Mac is done. Approve there, and the baseline is updated.</li></ol>
 </div></section>
 <section class="band"><div class="in">
   <h2>The rest waits for your Mac</h2>
@@ -63,6 +63,13 @@ primary_device:
   <h2>One comment, and your answer</h2>
   <p class="lead">It says what is new, what changed and what broke. Your team needs nothing installed. Who may write to the repository may answer.</p>
   <div class="comment" id="comment"></div>
+  <h3 class="mid">What you can write in a comment</h3>
+  <table class="stack cmds"><tbody>
+    <tr><td><code>/verify</code></td><td>Check this pull request again, now. For when you do not want to wait for a push or a review.</td></tr>
+    <tr><td><code>/verify cart/pay</code></td><td>Check only this journey. A payment goes to the front of the line for your Mac.</td></tr>
+    <tr><td><code>/approve cart/pay</code></td><td>This is right: update the baseline.</td></tr>
+    <tr><td><code>/reject cart/pay the button is gone</code></td><td>This is wrong: leave the baseline as it is.</td></tr></tbody></table>
+  <p class="note">Is the pull request merged already? Then <code>/verify</code> checks <code>main</code>.</p>
   <h3 class="mid">What your answer does to the baseline</h3>
   <p class="note" style="margin-top:8px">The baseline is the folder with every approved journey: its steps and its pictures. It is what “works” means.</p>
   <div class="three">
