@@ -19,7 +19,7 @@ button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px soli
 /* the menu floats */
 nav{position:sticky;top:14px;z-index:5;height:0}nav .in{display:flex;gap:2px;align-items:center;width:max-content;max-width:calc(100vw - 24px);background:#fffdf8f2;border:1px solid #fff;border-radius:99px;padding:5px;box-shadow:var(--shade);overflow-x:auto;scrollbar-width:none}
 nav a{text-decoration:none;font-weight:600;font-size:16px;padding:9px 16px;white-space:nowrap;border-radius:99px}nav a:hover{background:var(--bar)}
-nav a:first-child{display:flex;align-items:center;gap:8px;font-family:var(--serif);font-weight:600;font-size:20px;letter-spacing:-.02em;padding:5px 16px 5px 8px}nav a:first-child svg{width:32px}nav a[aria-current=page]:not(:first-child){background:var(--ink);color:#fff}
+nav a:first-child{display:flex;align-items:center;gap:8px;font-family:var(--serif);font-weight:600;font-size:20px;letter-spacing:-.02em;padding:5px 16px 5px 8px}nav a:first-child svg{width:27px}nav a[aria-current=page]:not(:first-child){background:var(--ink);color:#fff}
 svg{display:block;width:100%;height:auto;overflow:visible}svg text{font-family:"Hanken Grotesk",system-ui,sans-serif;font-weight:600;fill:var(--ink)}
 /* the meadow */
 .hero,.top{position:relative;isolation:isolate;text-align:center;color:#fff;background:#3474c4 linear-gradient(#1c4f9e,#3474c4)}
@@ -43,10 +43,10 @@ svg{display:block;width:100%;height:auto;overflow:visible}svg text{font-family:"
 .way path{fill:none;stroke:#ecdab0;stroke-width:22;stroke-linecap:round;vector-effect:non-scaling-stroke}.way path+path{stroke:#fff6df;stroke-width:3;stroke-dasharray:2 14}.story{isolation:isolate}.story article:nth-child(even) .way{transform:scaleX(-1)}
 .verdicts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:clamp(34px,4.5vw,56px)}
 .verdicts>div,.two-col>div,.dest,.trio article,.graph,.jobs>div,.notice,.told{background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shade)}
-.verdicts>div{padding:24px}.verdicts svg{width:74px;margin-bottom:14px}.verdicts p{color:var(--soft);font-size:17px;margin-top:4px}
+.verdicts>div{padding:24px}.verdicts svg{width:112px;margin-left:-12px;margin-bottom:14px}.verdicts p{color:var(--soft);font-size:17px;margin-top:4px}
 .two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:clamp(34px,4.5vw,56px)}.two-col>div{padding:clamp(24px,3vw,38px)}.two-col ul{margin:16px 0 0;padding:0;list-style:none}
 .two-col li{padding:9px 0 9px 34px;position:relative;border-top:1px solid var(--line)}.two-col li::before{position:absolute;left:4px;font-weight:800}.can li::before{content:"✓";color:var(--good)}.cannot li::before{content:"✕";color:var(--contour)}
-.end{text-align:center}.end svg{width:96px;margin:0 auto 18px}.end .btn{margin-top:26px}
+.end{text-align:center}.end svg{width:150px;margin:26px auto 0}.bubble{position:relative;width:min(680px,100%);margin:auto;background:#fff6c9;border:1px solid #dcc77c;border-radius:26px;padding:clamp(26px,4vw,44px);box-shadow:var(--shade)}.bubble p{margin:12px auto 0;font-size:20px}.bubble::after{content:"";position:absolute;left:50%;bottom:-13px;width:24px;height:24px;background:inherit;border:solid #dcc77c;border-width:0 1px 1px 0;transform:translateX(-50%) rotate(45deg)}.end .btn{margin-top:26px}
 /* how it works, devices */
 .fork{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:26px;align-items:center}
 .picks{display:flex;flex-wrap:wrap;gap:10px}.dest{padding:clamp(24px,3vw,38px);min-height:250px}.dest svg{width:64px;margin-bottom:10px}.dest strong{display:block;font:500 clamp(28px,3vw,40px)/1.1 var(--serif);letter-spacing:-.02em;margin:4px 0 10px}.dest p{color:var(--soft)}
