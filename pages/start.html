@@ -57,7 +57,7 @@ primary_device:
   <h2>The rest waits for your Mac</h2>
   <p class="lead">Your Mac does not have to be on. When it wakes up it asks GitHub what is waiting, and always takes the newest push. Try it: push again while it sleeps.</p>
   <div class="queue" id="line"></div>
-  <div class="trust"><div><h3>Only the newest push</h3><p>Pushed five times while the Mac slept? It walks the last one. The others are skipped.</p></div><div><h3>No time limit</h3><p>A pull request waits as long as it is open. The comment says what is still waiting, and that never counts as a pass.</p></div><div><h3>Nothing can reach your Mac</h3><p>It asks GitHub, and GitHub never connects to it. It takes branches of your own repository only, never of a stranger’s copy.</p></div></div>
+  <div class="trust"><div><h3>Newest push, most urgent first</h3><p>Pushed five times while the Mac slept? It walks the last one. What is ready to merge goes before the rest.</p></div><div><h3>No time limit</h3><p>A pull request waits as long as it is open. The comment says what is still waiting, and that never counts as a pass.</p></div><div><h3>Nothing can reach your Mac</h3><p>It asks GitHub, and GitHub never connects to it. It takes branches of your own repository only, never of a stranger’s copy.</p></div></div>
 </div></section>
 <section class="band"><div class="in">
   <h2>One comment, and your answer</h2>
@@ -70,6 +70,13 @@ primary_device:
     <div class="no"><b><code>/reject</code> leaves it alone</b><p>The old steps and pictures stay. The comment keeps your reason. Fix the code and push, and the journey is checked again.</p></div>
     <div><b>No answer, or closed</b><p>Nothing changes. A pull request that is never merged never changes the baseline of <code>main</code>.</p></div>
   </div>
+</div></section>
+<section class="band" id="many-prs"><div class="in">
+  <h2>Many pull requests at once</h2>
+  <p class="lead">Two of them can touch the same screen, and one can be built on another. Yet nobody should have to check twenty of them again after every merge.</p>
+  <div class="many" id="many"></div>
+  <div class="trust four"><div><h3>The baseline changes at the merge</h3><p>What you approve stays on that branch until then, so checks that run side by side cannot disturb each other.</p></div><div><h3>Code and baseline go together</h3><p>A pull request is checked as it will be after the merge, with the baseline of the branch it goes into. No false alarms about somebody else’s change.</p></div><div><h3>Code review starts the last check</h3><p>When a teammate approves the code, only the journeys that are out of date are walked again. Your earlier approval stays when the picture is the same.</p></div><div><h3>Out of date blocks the merge</h3><p>“Changed” and “broke” only warn you. A result that nobody can trust any more does not pass.</p></div></div>
+  <p class="note"><strong>Give it more than one test account.</strong> Two checks cannot use the same account at once: one would empty the cart while the other pays. Five accounts means five checks at the same time, and the others take turns.</p>
 </div></section>
 <section class="band" id="where-it-lives"><div class="in">
   <h2>Where does Afterdeploy live?</h2>
@@ -102,13 +109,15 @@ afterdeploy scout
 git add .afterdeploy
 git commit -m "Add the Afterdeploy baseline"</code></pre></div></div></li>
   <li><div><h2>Give GitHub the key</h2><p>Your Bedrock key and the password of a test account go in your repository’s secrets, never in a file. Give GitHub a test account of its own, so that it does not get in your way.</p><span class="state later">Nothing uses it yet</span></div><div><p style="margin:0">On GitHub: <strong>Settings, Secrets and variables, Actions, New repository secret</strong></p></div></li>
-  <li><div><h2>Add the check</h2><p>One file. It starts on every push to a pull request, and on your answer in a comment. A new push stops the check of the old one, so you do not pay for both.</p><p>It may write to the branch for one reason: to update the baseline when you approve.</p><span class="state later">Planned, and may still change</span></div><div><pre><code># .github/workflows/afterdeploy.yml
+  <li><div><h2>Add the check</h2><p>One file. It starts on every push to a pull request, on your answer in a comment, on a code review, and after a merge. A new push stops the check of the old one, so you do not pay for both.</p><p>It may write to the branch for one reason: to update the baseline when you approve.</p><span class="state later">Planned, and may still change</span></div><div><pre><code># .github/workflows/afterdeploy.yml
 name: Afterdeploy
 on:
   pull_request:
   issue_comment: {types: [created]}
+  pull_request_review: {types: [submitted]}
+  push: {branches: [main]}
 concurrency:
-  group: afterdeploy-${{ github.event.number || github.event.issue.number }}
+  group: afterdeploy-${{ github.event.pull_request.number || github.event.issue.number || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 permissions:
   contents: write         # to update the baseline
@@ -127,6 +136,6 @@ afterdeploy watch</code></pre></div></li>
 </ol></div></section>
 <section class="band"><div class="in">
   <h2>Where the plan stands</h2>
-  <ol class="stand"><li class="ok"><b>Split the journeys</b>Most without a phone, the rest on your primary device. Works in Local.</li><li class="now"><b>Try 5 journeys on GitHub</b>Google calls apksim experimental, and it was not tried on GitHub’s machines yet. Everything after this depends on it.</li><li><b>Check each pull request</b>With the first version of the comment.</li><li><b>The line for your Mac</b>Newest push first, whenever it is on.</li><li><b>Approve in the comment</b>And the journeys are merged with the code.</li></ol>
+  <ol class="stand"><li class="ok"><b>Split the journeys</b>Most without a phone, the rest on your primary device. Works in Local.</li><li class="now"><b>Try 5 journeys on GitHub</b>Google calls apksim experimental, and it was not tried on GitHub’s machines yet. Everything after this depends on it.</li><li><b>Check each pull request</b>With the first version of the comment.</li><li><b>The line for your Mac</b>Newest push first, whenever it is on.</li><li><b>Approve in the comment</b>And the journeys are merged with the code.</li><li><b>Many at once</b>Stacks, out of date, and the last check after code review.</li></ol>
 </div></section></div>
 <script type="module">import {reviews} from './review.js';reviews();import {github} from './github.js';github();import {copy,tabs,guide} from './draw.js';copy();tabs();guide();</script>
