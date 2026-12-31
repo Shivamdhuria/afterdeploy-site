@@ -5,12 +5,12 @@ const strip=list=>`<div class="strip" tabindex="0" role="group" aria-label="The 
 const pair=(step,tag,kind,b,a,what,why='')=>`<div class="pairs"><div class="pair"><figure><figcaption>Before</figcaption>${pic(...b)}</figure><figure><figcaption>After</figcaption>${pic(...a)}</figure></div><div><strong>${step}</strong> <i class="tag ${kind}">${tag}</i><p>${what}</p>${why?`<p class="soft">${why}</p>`:''}</div></div>`;
 const runs={
  scout:{title:'New journeys from scout',mode:'These journeys are in the baseline already, because later ones start from them. Approve keeps a journey. Reject takes it out.',
-  yes:'Kept, and signed with your name.',no:'Taken out. Scout can find it again in a later run.',cards:[
+  yes:'It stays in the baseline, signed with your name.',no:'Taken out of the baseline. Scout can find it again in a later run.',cards:[
   {id:'cart/add_a_plant',tag:'new journey',about:'Add a plant to the cart.',body:strip([['home','home'],['plant','plant','tap monstera'],['cart','cart','tap add_to_cart']])},
   {id:'cart/wrong_postcode',tag:'new journey',about:'A postcode that is too short is refused.',body:strip([['cart','cart'],['delivery','address','type postcode']])},
   {id:'cart/pay',tag:'new journey',about:'Pay for the cart. In the payment app: approve the $24 order.',body:strip([['cart','cart'],['payment app','pay','tap pay_button'],['order_placed','done','tap Approve']])}]},
  verify:{title:'#42 Choose a pot size',mode:'Dry run: Approve changes a copy. The real baseline stays as it is.',
-  yes:'This is the new normal. Later changes are compared with it.',no:'The old one stays. Fix the code, and verify again.',cards:[
+  yes:'The baseline is updated with the new pictures and steps. Later changes are compared with it.',no:'The baseline stays as it was. Fix the code, and verify again.',cards:[
   {id:'cart/add_a_plant',tag:'recorded again',about:'The old steps do not reach the cart any more. Scout found the new way and recorded it.',
    body:pair('Step 2','broke','bad',['cart'],['size'],'expected cart, landed on size')+'<p class="soft">The new recording</p>'+strip([['home','home'],['plant','plant','tap monstera'],['size','size','tap add_to_cart',1],['cart','cart','tap size_m']])},
   {id:'home/open_the_shop',tag:'changed',body:pair('Step 1 · home','unexpected','bad',['home'],['home',{gap:46,ring:[8,66,204,52]}],'The gap above the plants grew.','Nothing in the code change explains it.')}],

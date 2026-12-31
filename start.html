@@ -9,8 +9,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-36%20-39%2072%2072%22%3E%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M-6%2011V-11a8%208%200%200%201%2016%200V15a13%2013%200%200%201-26%200V-15a17%2017%200%200%201%2034%200V9%22%20stroke%3D%22%238f3510%22%20stroke-width%3D%228%22/%3E%3Cpath%20d%3D%22M-6%2011V-11a8%208%200%200%201%2016%200V15a13%2013%200%200%201-26%200V-15a17%2017%200%200%201%2034%200V9%22%20stroke%3D%22%23ee6b3b%22%20stroke-width%3D%225.4%22/%3E%3C/g%3E%3Cg%20fill%3D%22%23fff%22%20stroke%3D%22%233a2a1c%22%20stroke-width%3D%221.8%22%3E%3Cellipse%20cx%3D%22-10%22%20cy%3D%22-13%22%20rx%3D%229.5%22%20ry%3D%2210.5%22/%3E%3Cellipse%20cx%3D%2211%22%20cy%3D%22-13%22%20rx%3D%229.5%22%20ry%3D%2210.5%22/%3E%3C/g%3E%3Ccircle%20cx%3D%22-9%22%20cy%3D%22-13%22%20r%3D%224.6%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%22-13%22%20r%3D%224.6%22/%3E%3Cpath%20d%3D%22M-19-27q7-8%2014-3M5-30q8-5%2014%203%22%20fill%3D%22none%22%20stroke%3D%22%231f170e%22%20stroke-width%3D%224.4%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..600,100&family=Hanken+Grotesk:wght@400..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=b8ac481dea">
-<script type="importmap">{"imports":{"./draw.js":"./draw.js?v=b8ac481dea","./graph.js":"./graph.js?v=b8ac481dea","./scene.js":"./scene.js?v=b8ac481dea","./review.js":"./review.js?v=b8ac481dea","./notebook.js":"./notebook.js?v=b8ac481dea","./github.js":"./github.js?v=b8ac481dea"}}</script>
+<link rel="stylesheet" href="style.css?v=be54002461">
+<script type="importmap">{"imports":{"./draw.js":"./draw.js?v=be54002461","./graph.js":"./graph.js?v=be54002461","./scene.js":"./scene.js?v=be54002461","./review.js":"./review.js?v=be54002461","./notebook.js":"./notebook.js?v=be54002461","./github.js":"./github.js?v=be54002461"}}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -60,16 +60,16 @@ primary_device:
   name: Pixel 9</code></pre></div></li>
   <li><div><h2>Ask the doctor</h2><p>It checks the key, the device, the other apps and the names on the open screen. It presses nothing.</p></div><div><div class="cmd"><pre><code>afterdeploy doctor --app apps/shop</code></pre></div></div></li>
   <li><div><h2>Let scout learn the app</h2><p>Run it on your main version. When it ends, a page opens in your browser with each new journey, screen by screen.</p></div><div><div class="cmd"><pre><code>afterdeploy scout --app apps/shop</code></pre></div></div></li>
-  <li class="full" id="review"><div><h2>Approve what scout found</h2><p>Keep what is right: from then on, that is what “works” means. Reject what is wrong. Try it, it is a copy with a made-up shop.</p></div><div class="review" data-review="scout"></div></li>
+  <li class="full" id="review"><div><h2>Approve what scout found</h2><p>Keep what is right: these journeys are your <strong>baseline</strong>, and from then on that is what “works” means. Reject what is wrong. Try it, it is a copy with a made-up shop.</p></div><div class="review" data-review="scout"></div></li>
   <li><div><h2>Verify a change</h2><p>Name a branch or a pull request. It walks your journeys on the new build. The same page opens, now with what broke, what changed and what it could not test.</p></div><div><div class="cmd"><pre><code>afterdeploy verify --app apps/shop local:my-branch --base main</code></pre></div><div class="cmd"><pre><code>afterdeploy verify --app apps/shop PULL-REQUEST-LINK</code></pre></div></div></li>
   <li class="full" id="review-verify"><div><h2>Decide what is the new normal</h2><p>In this change, a new “Pot size” screen was added on purpose. Something else moved by accident, and paying broke.</p></div><div class="review" data-review="verify"></div>
   <ul class="means"><li><b>Recorded again</b>The old steps stopped working and scout found a new way. Approve it if you meant that.</li><li><b>Changed</b>It still walks and looks different. “Unexpected” means that the code change does not explain it.</li><li><b>Broke</b>Scout found no new way either, so there is nothing to approve. Fix the code.</li><li><b>Could not test</b>Not a pass and not a fail. Run it again with the right device.</li></ul>
-  <p class="tip">A first run is a dry run: your answers change a copy. Add <code>--apply</code> to change the real baseline. To open the page again: <code>afterdeploy review --app apps/shop</code></p></li>
+  <p class="tip"><strong>Approve updates the baseline, Reject leaves it alone.</strong> A run is a dry run unless you say otherwise: your answers change a copy. Add <code>--apply</code> to update the real baseline, and then commit it. To open the page again: <code>afterdeploy review --app apps/shop</code></p></li>
 </ol></div></section></div>
 <div id="p-github" role="tabpanel" aria-labelledby="t-github" hidden><section class="band"><div class="in">
   <h2>Every pull request gets checked</h2>
   <p class="lead">This is the plan, and it is not built yet. Until then, run verify on your computer with the link of the pull request.</p>
-  <ol class="road"><li><b>You push</b>Each pull request, and each new push to it, starts a check.</li><li><b>GitHub walks most of it</b>On its own machine, with apksim: every journey that stays in your app.</li><li><b>Your Mac walks the rest</b>Payments, wallets, permission dialogs and no internet, on your primary device.</li><li><b>You answer one comment</b>It is updated when your Mac is done. You approve or reject right there.</li></ol>
+  <ol class="road"><li><b>You push</b>Each pull request, and each new push to it, starts a check.</li><li><b>GitHub walks most of it</b>On its own machine, with apksim: every journey that stays in your app.</li><li><b>Your Mac walks the rest</b>Payments, wallets, permission dialogs and no internet, on your primary device.</li><li><b>You answer one comment</b>It is updated when your Mac is done. Approve there, and the baseline is updated.</li></ol>
 </div></section>
 <section class="band"><div class="in">
   <h2>The rest waits for your Mac</h2>
@@ -81,20 +81,65 @@ primary_device:
   <h2>One comment, and your answer</h2>
   <p class="lead">Your team needs nothing installed. Who may write to the repository may answer.</p>
   <div class="comment" id="comment"></div>
+  <h3 class="mid">What your answer does to the baseline</h3>
+  <p class="note" style="margin-top:8px">The baseline is the folder with every approved journey: its steps and its pictures. It is what “works” means.</p>
+  <div class="three">
+    <div class="yes"><b><code>/approve</code> updates it</b><p>Afterdeploy puts the new steps and pictures in the baseline, as a commit on your pull request’s branch. When you merge, they reach <code>main</code> together with your code.</p></div>
+    <div class="no"><b><code>/reject</code> leaves it alone</b><p>The old steps and pictures stay. The comment keeps your reason. Fix the code and push, and the journey is checked again.</p></div>
+    <div><b>No answer, or closed</b><p>Nothing changes. A pull request that is never merged never changes the baseline of <code>main</code>.</p></div>
+  </div>
 </div></section>
-<section class="band"><div class="in">
-  <h2>What you will set up</h2>
+<section class="band" id="where-it-lives"><div class="in">
+  <h2>Where does Afterdeploy live?</h2>
+  <p class="lead">It is a tool that you install, like Gradle or Git. Its code is never copied into your app. Your project gets one folder and one file.</p>
+  <div class="live">
+    <pre><code>your-app/
+  app/              your code, as it is
+<mark>  .afterdeploy/     what you add
+    config.yaml     the settings
+    knowledge.md    how to sign in
+    baseline/       the approved journeys
+  .github/workflows/  afterdeploy.yml            starts the check</mark></code></pre>
+    <dl><div><dt>In your repository</dt><dd>The settings and the baseline. They have a history, and are reviewed like code. Never a key or a password.</dd></div>
+    <div><dt>On GitHub’s machine</dt><dd>Each check installs Afterdeploy, builds your app before and after the change, and walks the journeys. The machine is thrown away after it.</dd></div>
+    <div><dt>On your Mac</dt><dd>Afterdeploy stays installed, next to your primary device. It keeps a copy of your repository of its own, so the files you are working on are never touched.</dd></div>
+    <div><dt>At Amazon Bedrock</dt><dd>Claude, which gets the screens and the code change.</dd></div></dl>
+  </div>
+</div></section>
+<section class="band" id="add-it"><div class="in">
+  <h2>Add it to your project</h2>
+  <p class="lead">The first three steps work today, in Local too. The last three are planned.</p>
   <ol class="guide" style="margin-top:56px">
-  <li><div><h2>Get Local working first</h2><p>GitHub uses the same names, settings, journeys and primary device.</p><span class="state">You can do this today</span></div><div><div class="cmd"><pre><code>afterdeploy doctor</code></pre></div></div></li>
-  <li><div><h2>Keep the folder in your app’s repository</h2><p>Run <code>init</code> there with no name. The journeys then travel with your code, so an approved change is merged together with the code that caused it.</p><span class="state">You can do this today</span></div><div><div class="cmd"><pre><code>cd your-app
+  <li><div><h2>Name your screens, and merge that</h2><p>The names have to be in <code>main</code> first. A branch without them looks broken when it is not.</p><span class="state">You can do this today</span></div><div><div class="get" style="margin:0"><a class="btn" href="afterdeploy-labels.md" download>Download the guide (.md)</a></div></div></li>
+  <li><div><h2>Make the folder in your app’s repository</h2><p>Run <code>init</code> with no name. The baseline then travels with your code. Say how to sign in, in <code>knowledge.md</code>.</p><span class="state">You can do this today</span></div><div><div class="cmd"><pre><code>cd your-app
 afterdeploy init          # makes .afterdeploy/</code></pre></div></div></li>
-  <li><div><h2>Give GitHub the key</h2><p>Your Bedrock key and the password of a test account, in your repository’s secrets and never in a file. Give GitHub a test account of its own, so that it does not get in your way.</p><span class="state later">Nothing uses it yet</span></div><div><p style="margin:0">On GitHub: <strong>Settings, Secrets and variables, Actions, New repository secret</strong></p></div></li>
-  <li><div><h2>Add the check</h2><p>One small file in your repository. A new push stops the check of the old one, so you do not pay for both.</p><span class="state later">Planned</span></div><div><pre><code># .github/workflows/afterdeploy.yml
-on: pull_request
+  <li><div><h2>Make the first baseline, and commit it</h2><p>Scout learns your <code>main</code> on your primary device. Approve what is right. With no baseline there is nothing to compare a pull request with.</p><span class="state">You can do this today</span></div><div><div class="cmd"><pre><code>afterdeploy doctor
+afterdeploy scout
+git add .afterdeploy
+git commit -m "Add the Afterdeploy baseline"</code></pre></div></div></li>
+  <li><div><h2>Give GitHub the key</h2><p>Your Bedrock key and the password of a test account go in your repository’s secrets, never in a file. Give GitHub a test account of its own, so that it does not get in your way.</p><span class="state later">Nothing uses it yet</span></div><div><p style="margin:0">On GitHub: <strong>Settings, Secrets and variables, Actions, New repository secret</strong></p></div></li>
+  <li><div><h2>Add the check</h2><p>One file. It starts on every push to a pull request, and on your answer in a comment. A new push stops the check of the old one, so you do not pay for both.</p><p>It may write to the branch for one reason: to update the baseline when you approve.</p><span class="state later">Planned, and may still change</span></div><div><pre><code># .github/workflows/afterdeploy.yml
+name: Afterdeploy
+on:
+  pull_request:
+  issue_comment: {types: [created]}
 concurrency:
-  group: afterdeploy-${{ github.event.number }}
-  cancel-in-progress: true</code></pre></div></li>
-  <li><div><h2>Let your Mac join in</h2><p>One command, one time. From then on it starts with your Mac, and works when the primary device is plugged in and unlocked.</p><p><strong>It builds and runs the code of your pull requests on your Mac.</strong> Use it with a private repository only, and with test accounts only.</p><span class="state later">Planned</span></div><div><pre><code>afterdeploy watch</code></pre></div></li>
+  group: afterdeploy-${{ github.event.number || github.event.issue.number }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+permissions:
+  contents: write         # to update the baseline
+  pull-requests: write    # to comment
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pipx install afterdeploy
+      - run: afterdeploy github
+        env:
+          AWS_BEARER_TOKEN_BEDROCK: ${{ secrets.BEDROCK_KEY }}</code></pre></div></li>
+  <li><div><h2>Let your Mac join in</h2><p>One command in your project, one time. From then on it starts with your Mac, and works when the primary device is plugged in and unlocked.</p><p><strong>It builds and runs the code of your pull requests on your Mac.</strong> Use it with a private repository only, and with test accounts only.</p><span class="state later">Planned</span></div><div><pre><code>cd your-app
+afterdeploy watch</code></pre></div></li>
 </ol></div></section>
 <section class="band"><div class="in">
   <h2>Where the plan stands</h2>

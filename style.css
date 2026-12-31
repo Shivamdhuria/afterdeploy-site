@@ -71,6 +71,10 @@ pre{margin:0;background:#2a2117;color:#fbf3e2;padding:22px 24px;border-radius:20
 @media(max-width:900px){.road,.stand{grid-template-columns:repeat(2,minmax(0,1fr))}.road li::after{display:none}}
 @media(max-width:680px){.line{grid-template-columns:minmax(0,1fr)}.mac svg{width:150px;margin-inline:auto}.gh td:first-child{white-space:normal}}
 @media(max-width:560px){.road,.stand{grid-template-columns:minmax(0,1fr)}.road li{padding-left:62px;min-height:52px}.road li::before{position:absolute;left:0;top:0}}
+.mid{text-align:center;margin-top:64px;font:500 32px/1.15 var(--serif);letter-spacing:-.02em}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}.three>div{background:var(--card);border:1px solid var(--line);border-top:6px solid #cbbd9f;border-radius:18px;padding:20px 22px;box-shadow:var(--shade)}.three .yes{border-top-color:#5c9a53}.three .no{border-top-color:#d2664f}.three b{font-size:19px}.three p{color:var(--soft);margin-top:6px;font-size:17px}
+.gh .commit{border:1px solid #d5cbb6;border-radius:10px;padding:10px 14px;font-size:16px;max-width:none}.gh .commit::before{content:"● ";color:#5c9a53}.gh .commit span{display:block;color:var(--soft);font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.live{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:42px;align-items:center}.live dl{margin:0;display:grid;gap:18px}.live dt{font-weight:700;font-size:19px}.live dd{margin:0;color:var(--soft)}.live mark{background:none;color:#fbd982}
+@media(max-width:900px){.live,.three{grid-template-columns:minmax(0,1fr)}}
 /* the notebook */
 .notebook{display:grid;grid-template-columns:270px minmax(0,1fr);margin-top:42px;background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shade);overflow:hidden}
 .notebook .tabs{background:var(--bar);padding:14px;display:flex;flex-direction:column;gap:3px}.notebook .group{font-size:15px;color:var(--soft);padding:12px 12px 3px}.notebook .group:first-child{padding-top:2px}
